@@ -28,6 +28,10 @@
 * [Tratamento de erros Apex](padroes-e-boas-praticas/tratamento-erros.md)
 * [Versionamento de código](padroes-e-boas-praticas/versionamento-de-codigo.md)
 
+## Guias
+
+* [Danger JS](guias/dangerjs.md)
+
 ## The Company
 
 * [Escopo e objetivo](the-company/escopo-e-objetivo.md)

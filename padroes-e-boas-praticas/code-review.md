@@ -59,6 +59,57 @@ _Code review_, é uma prática que pode salvar a sua vida, kkkkk em outras palav
 ( ) Web service (REST/SOAP) possui endpoint claro e versão, path em modelo RESTFUL? (Web Service, Alto)
 ```
 
+## Automação do check-list com Danger JS (no-agent)
+
+Parte do check-list acima pode ser verificada antes mesmo da revisão humana. O [Danger JS](https://danger.systems/js/) é executado no pipeline a cada _Pull/Merge Request_, avalia as regras que o time escreveu em um `dangerfile.ts` e comenta o resultado no próprio PR. Assim, os revisores usam os 15 minutos de _code review_ no que depende de análise: arquitetura, regra de negócio e riscos ao ambiente.
+
+Cada regra define o peso do apontamento:
+
+* `fail`: reprova o check do PR, para o que não pode seguir para produção;
+* `warn`: aviso que pede atenção do revisor, sem reprovar o check; e
+* `message`: apenas um lembrete, por exemplo, confirmar a ativação de um Flow no destino.
+
+Exemplo com três regras, para um repositório no GitHub:
+
+```typescript
+import { danger, fail, warn, schedule } from "danger";
+
+const alterados = [...danger.git.created_files, ...danger.git.modified_files];
+const classes = alterados.filter((f) => f.endsWith(".cls"));
+
+// PR sem contexto para o revisor
+if ((danger.github.pr.body ?? "").trim().length < 30) {
+  fail("Descreva o que mudou e como validar a alteração.");
+}
+
+// Classe alterada sem a respectiva classe de teste
+classes
+  .filter((f) => !f.endsWith("Test.cls"))
+  .filter((f) => !alterados.includes(f.replace(/\.cls$/, "Test.cls")))
+  .forEach((f) => warn(`${f} mudou, mas a classe de teste não foi alterada.`));
+
+// SeeAllData, somente nas linhas adicionadas pelo PR
+schedule(async () => {
+  for (const f of classes) {
+    const diff = await danger.git.diffForFile(f);
+    if (/SeeAllData\s*=\s*true/i.test(diff?.added ?? "")) {
+      fail(`${f} usa SeeAllData=true: crie os dados no próprio teste.`);
+    }
+  }
+});
+```
+
+Para experimentar as regras em um PR existente, sem publicar comentários, execute `npx danger pr <url-do-pr>`. No pipeline, o comando é `npx danger ci`.
+
+Recomendações para adoção:
+
+1. Comece com as regras em `warn` e promova para `fail` quando o time estiver adaptado;
+2. Escreva mensagens que digam como corrigir, não apenas o que está errado;
+3. Torne o check obrigatório na proteção da branch, só assim um `fail` bloqueia o merge; e
+4. Deixe a análise estática para as ferramentas próprias (SonarQube, Salesforce Code Analyzer), sem reescrever essas regras no Danger.
+
+O Danger não substitui a aprovação dos revisores, ele reduz o trabalho repetitivo antes dela.
+
 ## Agentes de IA
 
 Assim como mencionado no uso para análise estática de código, para a revisão de Pull/Merge Request, jé é realidade a utilização de agentes de IA para atuar como revisores, não apenas sobre as práticas e padrões de código estático, mas também para uso na avaliação de itens de segurança e vulnerabilidades (OWASP).
@@ -77,3 +128,4 @@ C. **Baixa qualidade** - Com risco ao ambiente (query em for por exemplo) não a
 ## Referências
 
 1. [Apex Hours - Code review checklist](https://www.apexhours.com/code-review-checklist/)
+2. [Danger JS - Documentação oficial](https://danger.systems/js/)

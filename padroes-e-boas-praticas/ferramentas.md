@@ -32,6 +32,20 @@ Algumas indicações de ferramentas para atuar no desenvolvimento e promoção d
 * [GitHub](https://github.com/)
 * [GitLab](https://about.gitlab.com/)
 
+## **Automação de Pull/Merge Request**
+
+* [Danger JS](https://danger.systems/js/) ([código-fonte](https://github.com/danger/danger-js))
+
+Ferramenta de código aberto, distribuída como pacote npm, que roda no pipeline de CI e comenta no _Pull/Merge Request_ com base em regras escritas pelo time em JavaScript ou TypeScript. Funciona com GitHub, GitLab e Bitbucket.
+
+Exemplos de uso em projetos Salesforce:
+
+* Avisar quando uma classe Apex for alterada sem a respectiva classe de teste;
+* Reprovar a remoção de metadados sem o `destructiveChanges.xml`; e
+* Sinalizar alterações em _Profiles_, para avaliar o uso de _Permission Sets_.
+
+Para começar, instale o pacote com `npm install --save-dev danger` e crie um `dangerfile.ts` na raiz do repositório. Veja como aplicar no processo de revisão em [Code Review](code-review.md).
+
 ## **Gestão de metadados**
 
 * [Ant](https://developer.salesforce.com/docs/atlas.en-us.daas.meta/daas/meta\_development.htm) (metadata model)
