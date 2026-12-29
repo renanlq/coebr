@@ -5,7 +5,7 @@ cover: >-
 coverY: 0
 ---
 
-# CoE - Center of Excelence
+# CoE Brasil
 
 ## Escopo e objetivo
 
