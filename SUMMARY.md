@@ -22,15 +22,16 @@
 * [Lightning Design System](padroes-e-boas-praticas/lightning-design-system.md)
 * [Nomenclatura](padroes-e-boas-praticas/nomenclatura.md)
 * [Padrão de mensagens](padroes-e-boas-praticas/padrao-mensagens.md)
-* [Teste de integração](padroes-e-boas-praticas/teste-de-integracao.md)
 * [Teste de interface](padroes-e-boas-praticas/teste-de-interface.md)
 * [Teste unitário](padroes-e-boas-praticas/teste-unitario.md)
-* [Tratamento de erros Apex](padroes-e-boas-praticas/tratamento-erros.md)
 * [Versionamento de código](padroes-e-boas-praticas/versionamento-de-codigo.md)
 
 ## Guias
 
+* [Apex PMD no VS Code](guias/apex-pmd.md)
 * [Danger JS](guias/dangerjs.md)
+* [Teste de integração](guias/teste-de-integracao.md)
+* [Tratamento de erros Apex](guias/tratamento-erros.md)
 
 ## The Company
 

@@ -33,6 +33,8 @@ Agentes de mercado:
 
 Utilizar a IDE Visual Studio Code + Extensão para APEX PMD, seguem links: [VSCode](https://code.visualstudio.com/) e [Extensão Apex PMD](https://marketplace.visualstudio.com/items?itemName=chuckjonas.apex-pmd).
 
+Para o passo a passo de instalação, configuração e criação do _ruleset_ do time, veja o guia [Apex PMD no VS Code](../guias/apex-pmd.md).
+
 ### **Remoto**
 
 Utilize suas ferramentas (Agende de IA, SonarQube, CodeScan, Veracode etc) de análise de código para realizar as avaliações a partir das regras explicitas no _ruleset.xml_, styleguide.yaml ou outro, criado em seu repositório.
