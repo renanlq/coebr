@@ -34,6 +34,28 @@ branchs por ambiente:
 - origin/master
 ```
 
+```mermaid
+%%{init: {"theme": "base", "gitGraph": {"mainBranchName": "origin/master", "mainBranchOrder": 0}, "themeVariables": {"git0": "#D32F2F", "gitBranchLabel0": "#FFFFFF", "git1": "#6A1B9A", "gitBranchLabel1": "#FFFFFF", "git2": "#1565C0", "gitBranchLabel2": "#FFFFFF", "git3": "#2E7D32", "gitBranchLabel3": "#FFFFFF"}} }%%
+gitGraph LR:
+    commit id: "início"
+    branch origin/uat order: 1
+    branch origin/qa order: 2
+    branch feature/dev-180 order: 3
+    commit id: "DEV-180 commit 1"
+    commit id: "DEV-180 commit 2"
+    commit id: "rebase origin/qa"
+    checkout origin/qa
+    merge feature/dev-180 id: "PR para QA"
+    checkout feature/dev-180
+    commit id: "rebase origin/uat"
+    checkout origin/uat
+    merge feature/dev-180 id: "PR para UAT"
+    checkout feature/dev-180
+    commit id: "rebase origin/master"
+    checkout origin/master
+    merge feature/dev-180 id: "PR para master"
+```
+
 Dessa forma, para promoção, os _pull requests_ para os ambientes futuros (qa, uat ...) se da pelo _rebase_ da _branch_ feature/dev-180 e _pull requests_ nos ambientes subsequentes.
 
 Fluxo para promoção dessa feature (trunk based flow):
@@ -43,6 +65,18 @@ sandbox: dev01
 branchs por ambiente:
 - feature/dev-180
 - origin/master
+```
+
+```mermaid
+%%{init: {"theme": "base", "gitGraph": {"mainBranchName": "origin/master", "mainBranchOrder": 0}, "themeVariables": {"git0": "#D32F2F", "gitBranchLabel0": "#FFFFFF", "git1": "#2E7D32", "gitInv1": "#1B3A1D", "gitBranchLabel1": "#FFFFFF"}} }%%
+gitGraph LR:
+    commit id: "início"
+    branch feature/dev-180 order: 1
+    commit id: "DEV-180 commit 1"
+    commit id: "DEV-180 commit 2"
+    commit id: "PR: validação CI" type: HIGHLIGHT
+    checkout origin/master
+    merge feature/dev-180 id: "merge do PR" tag: "pacote único: QA > UAT > Produção"
 ```
 
 Para esse cenário, existe a necessidade de evolução da pipeline para separar o CI do CD, onde, quando gerado um PR para a branch master a validação ocorre e em caso de sucesso é disponibilizado o resultado desse build como um pacote de build, para que seja promovido entre os ambientes subsequentes, tendo assim a garantia da unicidade desse "binário", onde ele não sobre alteração entre os merges e resoluções de conflito entre branches de ambientes, como no caso do modelo git flow.
@@ -70,6 +104,33 @@ branchs por ambiente:
 - origin/uat
 - feature/dev01-release
 - origin/master
+```
+
+```mermaid
+%%{init: {"theme": "base", "gitGraph": {"mainBranchName": "origin/master", "mainBranchOrder": 0}, "themeVariables": {"git0": "#D32F2F", "gitBranchLabel0": "#FFFFFF", "git1": "#F9A825", "gitBranchLabel1": "#000000", "git2": "#6A1B9A", "gitBranchLabel2": "#FFFFFF", "git3": "#00ACC1", "gitBranchLabel3": "#000000", "git4": "#1565C0", "gitBranchLabel4": "#FFFFFF", "git5": "#607D8B", "gitBranchLabel5": "#FFFFFF", "git6": "#2E7D32", "gitBranchLabel6": "#FFFFFF"}} }%%
+gitGraph LR:
+    commit id: "início"
+    branch origin/uat order: 2
+    branch origin/qa order: 4
+    branch feature/dev01 order: 6
+    commit id: "4 commits"
+    commit id: "3 commits do pacote"
+    commit id: "outros 3 commits"
+    checkout origin/qa
+    branch feature/dev01-qa order: 5
+    cherry-pick id: "3 commits do pacote" tag: "cherry-pick"
+    checkout origin/qa
+    merge feature/dev01-qa id: "PR para QA"
+    checkout origin/uat
+    branch feature/dev01-uat order: 3
+    cherry-pick id: "3 commits do pacote" tag: "cherry-pick"
+    checkout origin/uat
+    merge feature/dev01-uat id: "PR para UAT"
+    checkout origin/master
+    branch feature/release-r1 order: 1
+    cherry-pick id: "3 commits do pacote" tag: "cherry-pick"
+    checkout origin/master
+    merge feature/release-r1 id: "PR para master"
 ```
 
 Dessa forma, pode se isolar os _commits_ via _cherry-pick_ e assim, sua feature/dev01-qa, é atualizada conforme _branch_ de QA, e isolamos os 3 _commits_ pretendidos para o PR, no inicio do exemplo. Esses passos são repetidos até o fim da promoção do pacote.
