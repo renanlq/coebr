@@ -1,6 +1,6 @@
 # Table of contents
 
-* [Salesforce](README.md)
+* [CoE Brasil](README.md)
 
 ## Governança
 
