@@ -10,7 +10,7 @@ Fortemente aconselhado a utilização do [git](https://git-scm.com/), uma vez qu
 
 ### **Estratégia de branches**
 
-Isso varia de lugar para lugar, podendo se trabalhar desde um modelo simples como [github flow](https://guides.github.com/introduction/flow/) aos mais complexos como [git flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow), dado volume de ambientes e fluxos estipulados pela sua compania. Lembrando que para modelos mais complexos como _gitflow_ é interessante pensar na atualização dos ambientes quando possuirem diferentes fluxos até um ponto de conversão final, ex. pensar no "_rollover_" para ambientes anteriores ao mergeado, que não façam parte do seu fluxo.
+Isso varia de lugar para lugar, podendo se trabalhar desde um modelo simples como [github flow](https://guides.github.com/introduction/flow/), **trunk based** aos mais complexos como [git flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow), dado volume de ambientes e fluxos estipulados pela sua compania. Lembrando que para modelos mais complexos como _gitflow_ é interessante pensar na atualização dos ambientes quando possuirem diferentes fluxos até um ponto de conversão final, ex. pensar no "_rollover_" (_back promotion_) para ambientes anteriores ao mergeado, que não façam parte do seu fluxo e em casos onde a atualização dos ambientes não é periódica.
 
 #### **Feature branch**
 
@@ -19,22 +19,33 @@ Por que usar uma branch em separado por entrega, ex. Issue no JIRA. Uma vez que 
 Exemplos nomenclatura:
 
 ```
-sandbox: devatendimento
-featrue branch: feature/atd-180
+sandbox: devnomesquad
+featrue branch: feature/dev-180
 ```
 
-Flixo para promoção dessa feature:
+Fluxo para promoção dessa feature (git flow):
 
 ```
-sandbox: devatendimento
+sandbox: dev01
 branchs por ambiente:
-- feature/atd-180
+- feature/dev-180
 - origin/qa
 - origin/uat
 - origin/master
 ```
 
-Dessa forma, para promoção, os _pull requests_ para os ambientes futuros (qa, uat ...) se da pelo _rebase_ da _branch_ feature/atd-180 e _pull requests_ nos ambientes subsequentes.
+Dessa forma, para promoção, os _pull requests_ para os ambientes futuros (qa, uat ...) se da pelo _rebase_ da _branch_ feature/dev-180 e _pull requests_ nos ambientes subsequentes.
+
+Fluxo para promoção dessa feature (trunk based flow):
+
+```
+sandbox: dev01
+branchs por ambiente:
+- feature/dev-180
+- origin/master
+```
+
+Para esse cenário, existe a necessidade de evolução da pipeline para separar o CI do CD, onde, quando gerado um PR para a branch master a validação ocorre e em caso de sucesso é disponibilizado o resultado desse build como um pacote de build, para que seja promovido entre os ambientes subsequentes, tendo assim a garantia da unicidade desse "binário", onde ele não sobre alteração entre os merges e resoluções de conflito entre branches de ambientes, como no caso do modelo git flow.
 
 #### Sandbox branch
 
@@ -43,25 +54,25 @@ Nesse modelo temos uma única _branch_ para o ambiente de dev, ou seja, uma _bra
 Exemplos nomenclatura:
 
 ```
-sandbox: devatendimento
-featrue branch: feature/devatendimento
+sandbox: dev01
+featrue branch: feature/dev01
 ```
 
-Flixo para promoção dessa feature:
+Fluxo para promoção dessa feature, com branches de "suporte", caso o rebase de sua branch de origem com o que temos remoto, seja demasiado complexo:
 
 ```
-sandbox: devatendimento
+sandbox: dev01
 branchs por ambiente:
-- feature/devatendimento
-- feature/devatendimento-qa
+- feature/dev01
+- feature/dev01-qa
 - origin/qa
-- feature/devatendimento-uat
+- feature/dev01-uat
 - origin/uat
-- feature/devatendimento-release
+- feature/dev01-release
 - origin/master
 ```
 
-Dessa forma, pode se isolar os _commits_ via _cherry-pick_ e assim, sua feature/devatendimento-qa, é atualizada conforme _branch_ de QA, e isolamos os 3 _commits_ pretendidos para o PR, no inicio do exemplo. Esses passos são repetidos até o fim da promoção do pacote.
+Dessa forma, pode se isolar os _commits_ via _cherry-pick_ e assim, sua feature/dev01-qa, é atualizada conforme _branch_ de QA, e isolamos os 3 _commits_ pretendidos para o PR, no inicio do exemplo. Esses passos são repetidos até o fim da promoção do pacote.
 
 ## Ferramentas
 
@@ -81,10 +92,10 @@ Um exemplo é usar o Jira + GitLab, dessa forma seria interessante utilizar o se
 Exemplos:
 
 ```
-ATD-001 Criação metadados
-ATD-001 Adicação campos em objeto case
-ATD-001 Fixes Correção classe case                             // gatilho para conclusão de "bug" no Jira
-ATD-001 Resolves Conclusão histório de cadastro de atendimento // gatilho atualizar "história", concluindo a mesma
+DEV-001 Criação metadados
+DEV-001 Adicação campos em objeto case
+DEV-001 Fixes Correção classe case                             // gatilho para conclusão de "bug" no Jira
+DEV-001 Resolves Conclusão histório de cadastro // gatilho atualizar "história", concluindo a mesma
 
 COE-002 Feature de lista de usuários
 COE-001 Closes Fechamento do projeto                              // gatilho conclusão do "projeto"

@@ -7,10 +7,12 @@ Algumas indicações de ferramentas para atuar no desenvolvimento e promoção d
 ## **ALM**
 
 * [Azure DevOps](https://azure.microsoft.com/en-us/services/devops/)
+* [Github](https://github.com/)
 * [Jira](https://www.atlassian.com/software/jira)
 
 ## **Desenvolvimento**
 
+* [Cursor](https://cursor.com/) (agêntico)
 * [Visual Studio Code](https://code.visualstudio.com/)
 
 ## **Dados**
@@ -53,7 +55,7 @@ Verja mais no guia: [Guia Danger JS](guias/dangerjs.md)
 * [Ant](https://developer.salesforce.com/docs/atlas.en-us.daas.meta/daas/meta\_development.htm) (metadata model)
 * [Salesforce CLI](https://developer.salesforce.com/tools/sfdxcli) (DX model)
 
-## **Soluções de DevOps**
+## **Soluções de DevOps (pipeline tools)**
 
 * [AutoRabit](https://www.autorabit.com/)
 * [AWS Code Deploy](https://aws.amazon.com/codedeploy)
