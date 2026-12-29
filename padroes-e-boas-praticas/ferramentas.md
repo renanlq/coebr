@@ -46,6 +46,8 @@ Exemplos de uso em projetos Salesforce:
 
 Para começar, instale o pacote com `npm install --save-dev danger` e crie um `dangerfile.ts` na raiz do repositório. Veja como aplicar no processo de revisão em [Code Review](code-review.md).
 
+Verja mais no guia: [Guia Danger JS](guias/dangerjs.md)
+
 ## **Gestão de metadados**
 
 * [Ant](https://developer.salesforce.com/docs/atlas.en-us.daas.meta/daas/meta\_development.htm) (metadata model)

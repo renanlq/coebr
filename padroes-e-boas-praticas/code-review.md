@@ -110,6 +110,8 @@ Recomendações para adoção:
 
 O Danger não substitui a aprovação dos revisores, ele reduz o trabalho repetitivo antes dela.
 
+Verja mais no guia: [Guia Danger JS](guias/dangerjs.md)
+
 ## Agentes de IA
 
 Assim como mencionado no uso para análise estática de código, para a revisão de Pull/Merge Request, jé é realidade a utilização de agentes de IA para atuar como revisores, não apenas sobre as práticas e padrões de código estático, mas também para uso na avaliação de itens de segurança e vulnerabilidades (OWASP).
