@@ -1,0 +1,11 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: CoE Brasil
+  structure:
+    - type: space
+      key: space-1
+      title: CoE Brasil
+      path: coebr
+      default: true
+      content:
+        directory: ./coebr
