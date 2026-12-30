@@ -38,9 +38,8 @@ Alguma dúvida sobre a criação de um _pull request_? Consulte a documentação
 
 #### Renan Queiroz
 
-👋 renanlq@gmail.com — Remoto, Sem cidade definida :P
-
-My connections: [LinkedIn](https://linkedin.com/in/renanlq), [Medium](https://medium.com/@renanlq), [Trailblazer](https://trailblazer.me/id/renanlq)
+My connections: [Github](https://github.com/renanlq), [LinkedIn](https://linkedin.com/in/renanlq), [Medium](https://medium.com/@renanlq), [Trailblazer](https://trailblazer.me/id/renanlq)\
+👋 Remoto, sem cidade definida :P
 
 {% hint style="success" %}
 Inicialmente desenvolvedor (_desde 2007_), foi se apaixonando pelo mundo _cloud_, práticas e cultura DevOps, e hoje focado no ciclo de vida de desenvolvimento para a solução SaaS de CRM, Salesforce.
